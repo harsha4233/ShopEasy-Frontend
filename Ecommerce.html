@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple E-Commerce Store</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        /* Basic CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        #root {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: #fff;
+            border-bottom: 2px solid #ddd;
+            padding: 15px 20px;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 5px 10px;
+        }
+
+        .nav a:hover {
+            color: #007bff;
+            background-color: #f0f0f0;
+        }
+
+        /* Search Box */
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 250px;
+        }
+
+        .search-box button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Hero Banner */
+        .hero-wrapper {
+            width: 100vw;
+            margin-left: calc(50% - 50vw);
+            margin-right: calc(50% - 50vw);
+        }
+
+        .hero {
+            background-image: url('cbffd3dd-aea2-4882-9298-4b32c4fdcf21.jpg');
+            background-size: cover;
+            background-position: center right;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 0;
+            text-align: center;
+            margin: 0;
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-spacer {
+            height: 100vh;
+            width: 100%;
+        }
+
+        .header-spacer {
+            height: 70px;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(228, 8, 8, 0.7);
+        }
+
+        .hero p {
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(124, 6, 6, 0.7);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 12;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .hero{
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            height: 660px;
+            width: 100vw;
+           overflow: hidden;
+           position: relative;
+           margin: 0;
+           padding: 0;
+        }
+        .hero img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 90;
+            max-width: 1200px;
+            margin: 0 auto;
+            
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            background-color: #f0f0f0;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #007bff;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: #007bff;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+
+        // Simple Header Component
+        function Header() {
+            return (
+                <header className="header">
+                    <div className="header-content">
+                        <div className="logo">🛒 ShopEasy</div>
+                        <nav className="nav">
+                            <a href="#fashion">Fashion</a>
+                            <a href="#electronics">Electronics</a>
+                            <a href="#furniture">Home Furniture</a>
+                        </nav>
+                        <div className="search-box">
+                            <input type="text" placeholder="Search products..." />
+                            <button>Search</button>
+                        </div>
+                    </div>
+                </header>
+            );
+        }
+
+        // Simple Hero Banner Component
+        function HeroBanner() {
+            return (
+                <>
+                    <div className="hero-wrapper">
+                        <section className="hero">
+                            <div>
+                                <h1>Welcome to ShopEasy</h1>
+                                <p>Find the best products at great prices!</p>
+                            </div>
+                        </section>
+                    </div>
+                    
+                </>
+            );
+        }
+
+        // Simple Product Card Component
+        function ProductCard({ product }) {
+            return (
+                <div className="product-card" id="fashion">
+                    <img 
+                        src={product.image} 
+                        alt={product.name} 
+                        className="product-image"
+                    />
+                    <h3 className="product-name">{product.name}</h3>
+                    <p className="product-price">${product.price}</p>
+                </div>
+            );
+        }
+
+        // Product Section Component
+        function ProductSection({ title, products, id }) {
+            return (
+                <section className="section" id={id}>
+                    <div className="container">
+                        <h2 className="section-title">{title}</h2>
+                        <div className="product-grid">
+                            {products.map((product, index) => (
+                                <ProductCard key={index} product={product} />
+                            ))}
+                        </div>
+                        <div className="see-more-container">
+                            <button className="see-more-btn">See More</button>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        // Simple Footer Component
+        function Footer() {
+            return (
+                <footer className="footer">
+                    <div className="container">
+                        <div className="footer-content">
+                            <div className="footer-section">
+                                <h3>About</h3>
+                                <p>MyStore is a simple e-commerce platform created as a final year project. We aim to provide quality products at affordable prices.</p>
+                            </div>
+                            <div className="footer-section">
+                                <h3>Contact</h3>
+                                <p>Email: harshamuppalla420@gamil.com</p>
+                                <p>Phone: +91 9550084051</p>
+                                <p>Address: Bangalore, India</p>
+                            </div>
+                            <div className="footer-section">
+                                <h3>Quick Links</h3>
+                                <p><a href="#fashion">Fashion</a></p>
+                                <p><a href="#electronics">Electronics</a></p>
+                                <p><a href="#furniture">Home Furniture</a></p>
+                            </div>
+                        </div>
+                        <div className="copyright">
+                            <p>© 2026 MyStore. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            // Sample product data - Fashion (Indian)
+            const fashionProducts = [
+                { name: "Kurta for Men", price: "₹2,499", image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=300&fit=crop" },
+                { name: "Saree", price: "₹4,999", image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=300&fit=crop" },
+                { name: "Salwar Kameez", price: "₹3,499", image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=300&fit=crop" },
+                { name: "Sherwani", price: "₹5,999", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop" },
+                { name: "Lehenga", price: "₹7,999", image: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=300&fit=crop" },
+                { name: "Indo-Western Dress", price: "₹3,999", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=300&fit=crop" },
+                { name: "Palazzo Set", price: "₹2,299", image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop" },
+                { name: "Anarkali Suit", price: "₹4,499", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop" },
+            ];
+
+            // Sample product data - Electronics (Indian brands)
+            const electronicsProducts = [
+                { name: "Laptop", price: "₹59,999", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" },
+                { name: "Smartphone", price: "₹39,999", image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop" },
+                { name: "Headphones", price: "₹7,999", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" },
+                { name: "Smart Watch", price: "₹19,999", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" },
+                { name: "Tablet", price: "₹29,999", image: "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&h=300&fit=crop" },
+                { name: "Bluetooth Speaker", price: "₹4,999", image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=300&fit=crop" },
+                { name: "Power Bank", price: "₹1,999", image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=300&fit=crop" },
+                { name: "Wireless Earbuds", price: "₹5,999", image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop" },
+            ];
+
+            // Sample product data - Home Furniture (Indian style)
+            const furnitureProducts = [
+                { name: "Wooden Sofa Set", price: "₹49,999", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop" },
+                { name: "Dining Table", price: "₹29,999", image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=400&h=300&fit=crop" },
+                { name: "Office Chair", price: "₹14,999", image: "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?w=400&h=300&fit=crop" },
+                { name: "Bookshelf", price: "₹19,999", image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?w=400&h=300&fit=crop" },
+                { name: "Bed Frame", price: "₹39,999", image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400&h=300&fit=crop" },
+                { name: "Wardrobe", price: "₹24,999", image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?w=400&h=300&fit=crop" },
+                { name: "Coffee Table", price: "₹9,999", image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=400&h=300&fit=crop" },
+                { name: "Study Desk", price: "₹12,999", image: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=400&h=300&fit=crop" },
+            ];
+
+            return (
+                <div style={{ width: '100%', margin: 0, padding: 0, overflow: 'hidden' }}>
+                    <Header />
+                    <div className="header-spacer"></div>
+                    <HeroBanner />
+                    <ProductSection 
+                        title="Fashion" 
+                        products={fashionProducts} 
+                        id="fashion"
+                    />
+                    <ProductSection 
+                        title="Electronics" 
+                        products={electronicsProducts} 
+                        id="electronics"
+                    />
+                    <ProductSection 
+                        title="Home Furniture" 
+                        products={furnitureProducts} 
+                        id="furniture"
+                    />
+                    <Footer />
+                </div>
+            );
+        }
+
+        // Render the App
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
